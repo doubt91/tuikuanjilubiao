@@ -1,0 +1,24 @@
+[package]
+name = "cc-service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+log = {workspace = true}
+thiserror = { workspace = true }
+diesel = { workspace = true }
+chrono = { workspace = true }
+cc-model = { path = "../cc-model" }
+# 密码加密和验证算法
+argon2 = { version = "0.5.3", features = ["rand", "std"] }
+base64 = "0.22.1"
+anyhow = "1.0.98"
+lazy_static = "1.5.0"
+serde_repr = "0.1.20"
+serde_json = "1.0.140"
+uuid = { version = "1.16.0", features = ["v4"] }
+serde = { version = "1.0", features = ["derive"] }
+actix-web = "4.11.0"
+[features]
+default = ["user"]
+user = []

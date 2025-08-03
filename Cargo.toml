@@ -1,0 +1,47 @@
+[package]
+name = "kc102-cc-rust"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+members = [
+    "crates/cc-config", "crates/cc-macro",
+    "crates/cc-model",
+    "crates/cc-oauth", "crates/cc-se-interface", "crates/cc-service",
+]
+[workspace.dependencies]
+tokio = { version = "1.44.2", features = ["full"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = { version = "1.0.140" }
+thiserror = "1.0.64"
+clap = { version = "4.5.35", features = ["derive"] }
+log = "0.4.26"
+diesel = { version = "2.2.9", features = ["mysql", "chrono", "r2d2"] }
+dotenvy = "0.15.7"
+chrono = { version = "0.4.40", features = ["serde"] }
+anyhow = "1.0.98"
+openssl = { version = "0.10" }
+reqwest = "0.11.27"
+[dependencies]
+actix = "0.13.5"
+actix-web = { version = "4.10.2", features = ["openssl"] }
+openssl = { workspace = true }
+clap = { version = "4.5.35", features = ["derive"] }
+diesel = { workspace = true }
+log = { workspace = true }
+env_logger = "*"
+dotenvy = { workspace = true }
+futures-util = "0.3.31"
+rand = "0.9.0"
+base64 = "0.22.1"
+ring = "0.17.14"
+thiserror.workspace = true
+cc-service = { path = "crates/cc-service" }
+cc-model = { path = "crates/cc-model" }
+jsonwebtoken = "9"
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+actix-cors = "0.7.1"
+http = "0.2.12"
+chrono = { version = "0.4", features = ["serde"] }
+
