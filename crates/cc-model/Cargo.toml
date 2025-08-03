@@ -1,0 +1,23 @@
+[package]
+name = "cc-model"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true , features = ["raw_value"]}
+chrono = { version = "0.4.40", features = ["serde"] }
+cc-macro = { path = "../cc-macro" }
+diesel = {workspace = true, features = ["postgres_backend"]}
+# mysqlclient-sys = { version = "0.4.5", features = ["bundled"] }
+dotenvy = { workspace = true }
+log = { workspace = true }
+ring = "0.17.14"
+anyhow = { workspace = true }
+rand = "0.9.0"
+[features]
+default=["sqlite", "sqlite", "postgres"]
+sqlite=[]
+mysql=[]
+postgres=[]
+
